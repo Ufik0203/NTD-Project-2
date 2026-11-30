@@ -26,6 +26,7 @@ export const StockModel = {
        LEFT JOIN stocks s ON s.item_id = i.id AND s.warehouse_id = w.id
        ORDER BY i.sku ASC, w.id ASC`,
     );
+    return rows;
   },
 
   async createItem(
