@@ -39,14 +39,14 @@ export const UserModel = {
     conn: PoolConnection,
     data: {
       username: string;
-      fullname: string;
+      fullName: string;
       passwordHash: string;
       roleId: number;
     },
   ) {
     const [res]: any = await conn.query(
       `INSERT INTO users (username, full_name, password_hash, role_id) VALUES (?, ?, ?, ?)`,
-      [data.username, data.fullname, data.passwordHash, data.roleId],
+      [data.username, data.fullName, data.passwordHash, data.roleId],
     );
     return res.insertId as number;
   },
@@ -54,11 +54,11 @@ export const UserModel = {
   async update(
     conn: PoolConnection,
     id: number,
-    data: { fullname: string; roleId: number; isActive: number },
+    data: { fullName: string; roleId: number; isActive: number },
   ) {
     await conn.query(
       `UPDATE users SET full_name = ?, role_id = ?,  is_active = ? WHERE id = ?`,
-      [data.fullname, data.roleId, data.isActive, id],
+      [data.fullName, data.roleId, data.isActive, id],
     );
   },
 

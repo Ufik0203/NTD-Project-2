@@ -2,7 +2,7 @@ import { pool } from "@/lib/connection";
 import { PoolConnection } from "mysql2/promise";
 
 export interface AuditLogInput {
-  acotorId: number | null;
+  actorId: number | null;
   actorUsername: string;
   actorRole: string;
   action:
@@ -27,7 +27,7 @@ export const AuditModel = {
         (actor_id, actor_username, actor_role, action, entity_type, entity_id, old_values, new_values, ip_address)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        entry.acotorId,
+        entry.actorId,
         entry.actorUsername,
         entry.actorRole,
         entry.action,
