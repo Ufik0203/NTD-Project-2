@@ -10,5 +10,4 @@ export const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 20,
   queueLimit: 0,
-  namedPlaceholders: true,
 });

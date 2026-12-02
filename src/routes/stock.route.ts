@@ -8,7 +8,7 @@ export const stockRoute = new Hono<{ Variables: AppVariabels }>();
 stockRoute.use("*", authMiddleware);
 stockRoute.post(
   "/items",
-  requirePermission("items:write"),
+  requirePermission("item:write"),
   StockController.createItem,
 );
 stockRoute.get(

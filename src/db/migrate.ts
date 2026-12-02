@@ -92,7 +92,7 @@ async function migrate() {
         FOREIGN KEY (item_id) REFERENCES items(id),
         FOREIGN KEY (from_warehouse_id) REFERENCES warehouses(id),
         FOREIGN KEY (to_warehouse_id) REFERENCES warehouses(id),
-        FOREIGN KEY (created_by) REFERENCES users(id),
+        FOREIGN KEY (created_by) REFERENCES users(id)
     ) ENGINE=InnoDB;
 
     CREATE TABLE IF NOT EXISTS idempotency_keys (
@@ -109,7 +109,7 @@ async function migrate() {
         actor_id INT NULL,
         actor_username VARCHAR(100) NOT NULL,
         actor_role VARCHAR(100),
-        action ENUM('CREATE', 'DELETE', 'STOCK_IN', 'STOCK_OUT', 'STOCK_TRANSFER', 'LOGIN') NOT NULL,
+        action ENUM('CREATE', 'UPDATE', 'DELETE', 'STOCK_IN', 'STOCK_OUT', 'STOCK_TRANSFER', 'LOGIN') NOT NULL,
         entity_type VARCHAR(50) NOT NULL,
         entity_id VARCHAR(50) NOT NULL,
         old_values JSON NULL,

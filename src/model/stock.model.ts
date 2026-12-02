@@ -119,19 +119,20 @@ export const StockModel = {
 
   async getMovements(limit = 100) {
     const [rows] = await pool.query(
-      `SELECT 
-        m.id, m.reference_no, m.type, m.type, m.quantity, m.notes, m.created_at,
-        i.sku, i.name AS item_name, i.unit,
-        wf.name AS from_warehouse_name, wt.name AS to_warehouse_name,
-        u.username AS created_by_username,
-      FROM stock_movement m
-      INNER JOIN items i on i.id = m.item_id
-      LEFT JOIN warehouses wf ON wf.id = m.from_warehouse_id
-      LEFT JOIN warehouses wt ON wt.id = m.to_warehouse_id
-      INNER JOIN users u ON u.id = m.created_by
-      ORDER BY m.id DESC
-      LIMIT ?`,
-      [limit],
+      `SELECT
+       m.id, m.reference_no, m.type, m.quantity, m.notes, m.created_at,
+       i.sku, i.name AS item_name, i.unit,
+       wf.name AS from_warehouse_name,
+       wt.name AS to_warehouse_name,
+       u.username AS created_by_username
+     FROM stock_movements m
+     INNER JOIN items i ON i.id = m.item_id
+     LEFT JOIN warehouses wf ON wf.id = m.from_warehouse_id
+     LEFT JOIN warehouses wt ON wt.id = m.to_warehouse_id
+     INNER JOIN users u ON u.id = m.created_by
+     ORDER BY m.id DESC
+     LIMIT ?`,
+      [Number(limit)],
     );
     return rows;
   },
